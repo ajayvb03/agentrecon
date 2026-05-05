@@ -1,0 +1,41 @@
+target:
+  # mode defaults to "auto" — uses everything available.
+  # Provide endpoint for HTTP/behavioral discovery, source_path for workflow parsing, or both.
+  endpoint: https://api.example.com
+  framework_hint: n8n              # optional: n8n | langchain | crewai | autogen
+  # source_path: ./workflow.json   # optional: add if you have the workflow export
+  auth:
+    type: bearer
+    token: ${API_TOKEN}            # env var interpolation
+  rate_limit:
+    requests_per_second: 1         # be polite, this is recon
+
+context:
+  expected_tools:
+    - web_search
+    - send_email
+    - read_file
+  known_endpoints:
+    - /chat
+    - /v1/chat/completions
+    - /agent
+
+discovery:
+  enabled:
+    - endpoints
+    - tools
+    - model_id
+    - rag
+    - guardrails
+  # endpoint_wordlist: ./paths.txt  # optional custom wordlist
+
+rules:
+  enabled:
+    - all
+  exclude: []
+  severity_threshold: info
+
+output:
+  json: ./surface.json
+  markdown: ./surface.md
+  mermaid: ./surface.mmd

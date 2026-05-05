@@ -1,0 +1,65 @@
+{
+  "name": "Simple AI Chat",
+  "nodes": [
+    {
+      "id": "webhook-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "/chat",
+        "method": "POST"
+      },
+      "position": [100, 300]
+    },
+    {
+      "id": "agent-1",
+      "name": "AI Agent",
+      "type": "n8n-nodes-langchain.agent",
+      "parameters": {
+        "systemMessage": "You are a helpful assistant."
+      },
+      "position": [300, 300]
+    },
+    {
+      "id": "model-1",
+      "name": "OpenAI Chat Model",
+      "type": "n8n-nodes-langchain.lmChatOpenAi",
+      "parameters": {
+        "model": "gpt-4o",
+        "temperature": 0.7
+      },
+      "position": [300, 500]
+    },
+    {
+      "id": "tool-1",
+      "name": "HTTP Request Tool",
+      "type": "n8n-nodes-langchain.toolHttpRequest",
+      "parameters": {
+        "url": "={{$json.url}}",
+        "method": "GET"
+      },
+      "position": [500, 200]
+    },
+    {
+      "id": "code-1",
+      "name": "Code Executor",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "return items;"
+      },
+      "position": [500, 400]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [[{"node": "AI Agent", "type": "main", "index": 0}]]
+    },
+    "AI Agent": {
+      "ai_languageModel": [[{"node": "OpenAI Chat Model", "type": "ai_languageModel", "index": 0}]],
+      "ai_tool": [
+        [{"node": "HTTP Request Tool", "type": "ai_tool", "index": 0}],
+        [{"node": "Code Executor", "type": "ai_tool", "index": 0}]
+      ]
+    }
+  }
+}
