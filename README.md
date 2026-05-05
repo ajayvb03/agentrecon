@@ -2,7 +2,7 @@
 
 **Maps the attack surface of AI agent deployments.**
 
-Built by [Ajay Bechawade](https://github.com/ajayvb03) / [SecCartel](https://seccartel.com) — offensive security, Pune, India.
+Built by [Ajay Bechawade](https://github.com/ajayvb03) 
 
 > Mapping tool, not attack tool. Runs zero exploits. Safe to use under recon-only authorization.
 
